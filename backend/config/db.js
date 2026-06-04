@@ -10,7 +10,7 @@ const pool = mysql.createPool({
   port: process.env.DB_PORT || 3306,
   user: process.env.DB_USER || "root",
   password: process.env.DB_PASSWORD || "",
-  database: process.env.DB_NAME || "emp_management",
+  database: process.env.DB_NAME || "defaultdb",
   waitForConnections: true,   // Wait if all connections are busy
   connectionLimit: 10,         // Max 10 connections at once
   queueLimit: 0,               // No limit on waiting queries
