@@ -62,7 +62,7 @@ Make sure you have these installed before starting:
 
 ```bash
 git clone https://github.com/YOUR-USERNAME/EMP-ManagementService.git
-cd emp-system
+cd EMP-ManagementService
 ```
 
 ### Step 2 — Setup the database
