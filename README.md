@@ -61,7 +61,7 @@ Make sure you have these installed before starting:
 ### Step 1 — Clone the repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/emp-system.git
+git clone https://github.com/YOUR-USERNAME/EMP-ManagementService.git
 cd emp-system
 ```
 
