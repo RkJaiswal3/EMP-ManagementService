@@ -1,0 +1,694 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>EMS — Login</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      :root {
+        --bg: #0e1117;
+        --bg2: #161b27;
+        --bg3: #1e2535;
+        --border: rgba(255, 255, 255, 0.08);
+        --border2: rgba(255, 255, 255, 0.14);
+        --text: #e8eaf0;
+        --muted: #7c8298;
+        --accent: #4f8ef7;
+        --accent2: #38d9a9;
+        --danger: #f05252;
+        --success: #31c48d;
+        --font: "Space Grotesk", sans-serif;
+      }
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--font);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .wrap {
+        width: 100%;
+        max-width: 440px;
+        padding: 20px;
+      }
+
+      /* Logo */
+      .logo-area {
+        text-align: center;
+        margin-bottom: 32px;
+      }
+      .logo-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 60px;
+        height: 60px;
+        border-radius: 16px;
+        background: linear-gradient(135deg, var(--accent), var(--accent2));
+        font-size: 24px;
+        font-weight: 700;
+        color: #fff;
+        margin-bottom: 14px;
+      }
+      .logo-area h1 {
+        font-size: 22px;
+        font-weight: 600;
+      }
+      .logo-area p {
+        font-size: 14px;
+        color: var(--muted);
+        margin-top: 4px;
+      }
+
+      /* Card */
+      .card {
+        background: var(--bg2);
+        border: 1px solid var(--border2);
+        border-radius: 14px;
+        padding: 32px;
+      }
+
+      /* Tabs */
+      .tabs {
+        display: flex;
+        border-bottom: 1px solid var(--border);
+        margin-bottom: 26px;
+      }
+      .tab {
+        flex: 1;
+        text-align: center;
+        padding: 10px 0;
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--muted);
+        cursor: pointer;
+        border-bottom: 2px solid transparent;
+        transition: all 0.2s;
+        user-select: none;
+      }
+      .tab.active {
+        color: var(--accent);
+        border-bottom-color: var(--accent);
+      }
+
+      /* Forms */
+      .form-panel {
+        display: none;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .form-panel.active {
+        display: flex;
+      }
+
+      .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      label {
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+
+      input,
+      select {
+        background: var(--bg3);
+        border: 1px solid var(--border2);
+        border-radius: 8px;
+        padding: 10px 14px;
+        color: var(--text);
+        font-family: var(--font);
+        font-size: 14px;
+        outline: none;
+        transition: border 0.15s;
+        width: 100%;
+      }
+      input:focus,
+      select:focus {
+        border-color: var(--accent);
+      }
+      input::placeholder {
+        color: var(--muted);
+      }
+      select option {
+        background: var(--bg2);
+      }
+
+      /* Password wrapper */
+      .pw-wrap {
+        position: relative;
+      }
+      .pw-wrap input {
+        padding-right: 44px;
+      }
+      .pw-eye {
+        position: absolute;
+        right: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: none;
+        border: none;
+        color: var(--muted);
+        cursor: pointer;
+        font-size: 16px;
+        padding: 4px;
+        line-height: 1;
+      }
+
+      /* Buttons */
+      .btn {
+        padding: 11px 20px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        border: none;
+        font-family: var(--font);
+        width: 100%;
+        transition: all 0.15s;
+        margin-top: 6px;
+      }
+      .btn-primary {
+        background: var(--accent);
+        color: #fff;
+      }
+      .btn-primary:hover {
+        background: #3a7de8;
+      }
+      .btn-primary:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+      }
+
+      /* Messages */
+      .msg {
+        padding: 10px 14px;
+        border-radius: 8px;
+        font-size: 13px;
+        display: none;
+        line-height: 1.5;
+      }
+      .msg.show {
+        display: block;
+      }
+      .msg.error {
+        background: rgba(240, 82, 82, 0.1);
+        border: 1px solid rgba(240, 82, 82, 0.25);
+        color: var(--danger);
+      }
+      .msg.success {
+        background: rgba(49, 196, 141, 0.1);
+        border: 1px solid rgba(49, 196, 141, 0.25);
+        color: var(--success);
+      }
+
+      /* Role pill row */
+      .role-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      .role-pill {
+        border: 1px solid var(--border2);
+        border-radius: 8px;
+        padding: 10px 10px;
+        cursor: pointer;
+        text-align: center;
+        transition: all 0.15s;
+        background: var(--bg3);
+      }
+      .role-pill:hover {
+        border-color: var(--accent);
+        background: rgba(79, 142, 247, 0.06);
+      }
+      .role-pill.selected {
+        border-color: var(--accent);
+        background: rgba(79, 142, 247, 0.12);
+        color: var(--accent);
+      }
+      .role-pill .icon {
+        font-size: 18px;
+        display: block;
+        margin-bottom: 4px;
+      }
+      .role-pill .name {
+        font-size: 12px;
+        font-weight: 600;
+      }
+      .role-pill .desc {
+        font-size: 11px;
+        color: var(--muted);
+        margin-top: 2px;
+      }
+      .role-pill.selected .desc {
+        color: var(--accent);
+      }
+
+      /* Divider */
+      .divider {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .divider::before,
+      .divider::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: var(--border);
+      }
+
+      /* Hint box */
+      .hint {
+        text-align: center;
+        font-size: 12px;
+        color: var(--muted);
+        margin-top: 18px;
+        padding: 12px 16px;
+        background: var(--bg3);
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        line-height: 1.8;
+      }
+      .hint code {
+        background: rgba(79, 142, 247, 0.12);
+        color: var(--accent);
+        padding: 1px 6px;
+        border-radius: 4px;
+        font-size: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <!-- Logo -->
+      <div class="logo-area">
+        <div class="logo-badge">E</div>
+        <h1>Employee Management System</h1>
+        <p>Sign in to your workspace</p>
+      </div>
+
+      <div class="card">
+        <!-- Tabs -->
+        <div class="tabs">
+          <div class="tab active" id="tab-login" onclick="switchTab('login')">
+            🔑 Login (लगइन)
+          </div>
+          <div class="tab" id="tab-register" onclick="switchTab('register')">
+            ✍ Register (दर्ता)
+          </div>
+        </div>
+
+        <!-- ══ LOGIN PANEL ══ -->
+        <div class="form-panel active" id="panel-login">
+          <div class="msg" id="login-msg"></div>
+
+          <div class="form-group">
+            <label>Username or Email</label>
+            <input
+              type="text"
+              id="l-user"
+              placeholder="admin  or  admin@company.com"
+              autocomplete="username"
+            />
+          </div>
+
+          <div class="form-group">
+            <label>Password (पासवर्ड)</label>
+            <div class="pw-wrap">
+              <input
+                type="password"
+                id="l-pass"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+              />
+              <button
+                type="button"
+                class="pw-eye"
+                onclick="togglePw('l-pass', this)"
+              >
+                👁
+              </button>
+            </div>
+          </div>
+
+          <button
+            class="btn btn-primary"
+            id="login-btn"
+            onclick="handleLogin()"
+          >
+            Sign In →
+          </button>
+        </div>
+
+        <!-- ══ REGISTER PANEL ══ -->
+        <div class="form-panel" id="panel-register">
+          <div class="msg" id="reg-msg"></div>
+
+          <!-- Role selector (भूमिका छान्नुस्) -->
+          <div class="form-group">
+            <label>Select Your Role (भूमिका / Role छान्नुस्)</label>
+
+            <!-- 
+          EXPLANATION (व्याख्या):
+          Role = तपाईंको प्रणालीमा के काम छ भन्ने
+          Admin     = सबै कुरा गर्न सक्छ (All access)
+          HR        = कर्मचारी व्यवस्थापन (HR management)
+          Manager   = आफ्नो विभाग (Department head)
+          Employee  = सामान्य पहुँच (Basic access)
+        -->
+            <div class="role-grid" id="role-grid">
+              <div
+                class="role-pill"
+                data-role-id="1"
+                onclick="selectRole(this)"
+              >
+                <span class="icon">🛡️</span>
+                <div class="name">Admin</div>
+                <div class="desc">Full system access</div>
+              </div>
+              <div
+                class="role-pill"
+                data-role-id="2"
+                onclick="selectRole(this)"
+              >
+                <span class="icon">👩‍💼</span>
+                <div class="name">HR</div>
+                <div class="desc">HR management</div>
+              </div>
+              <div
+                class="role-pill"
+                data-role-id="3"
+                onclick="selectRole(this)"
+              >
+                <span class="icon">🏢</span>
+                <div class="name">Manager</div>
+                <div class="desc">Department head</div>
+              </div>
+              <div
+                class="role-pill selected"
+                data-role-id="4"
+                onclick="selectRole(this)"
+              >
+                <span class="icon">👤</span>
+                <div class="name">Employee</div>
+                <div class="desc">Standard access</div>
+              </div>
+            </div>
+            <!-- Hidden input stores selected role_id -->
+            <input type="hidden" id="r-role" value="4" />
+          </div>
+
+          <div class="divider">account details</div>
+
+          <div class="form-group">
+            <label>Username</label>
+            <input
+              type="text"
+              id="r-user"
+              placeholder="e.g. aarav.sharma"
+              autocomplete="username"
+            />
+          </div>
+
+          <div class="form-group">
+            <label>Email (इमेल)</label>
+            <input type="email" id="r-email" placeholder="aarav@company.com" />
+          </div>
+
+          <div class="form-group">
+            <label>Password — min 8 characters (कम्तिमा ८ अक्षर)</label>
+            <div class="pw-wrap">
+              <input
+                type="password"
+                id="r-pass"
+                placeholder="Min 8 characters"
+                autocomplete="new-password"
+              />
+              <button
+                type="button"
+                class="pw-eye"
+                onclick="togglePw('r-pass', this)"
+              >
+                👁
+              </button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Employee Code — Optional (कर्मचारी कोड — वैकल्पिक)</label>
+            <input
+              type="text"
+              id="r-empcode"
+              placeholder="EMP001  (link to your employee record)"
+            />
+            <span style="font-size: 11px; color: var(--muted); margin-top: 2px">
+              Leave blank if you don't have a code yet
+            </span>
+          </div>
+
+          <button
+            class="btn btn-primary"
+            id="reg-btn"
+            onclick="handleRegister()"
+          >
+            Create Account →
+          </button>
+        </div>
+      </div>
+      <!-- /card -->
+
+      <!-- Default credentials hint -->
+      <!-- <div class="hint">
+        <strong>Default Admin Account:</strong><br />
+        Username: <code>admin</code> &nbsp; Password: <code>Admin@123</code
+        ><br />
+        <span style="color: var(--muted)"
+          >⚠ Change password after first login!</span
+        >
+      </div> -->
+    </div>
+    <!-- /wrap -->
+
+    <script>
+      const API = "http://localhost:3000/api";
+
+      // ── Redirect if already logged in ───────────────────────────
+      if (localStorage.getItem("ems_token")) {
+        window.location.href = "dashboard.html";
+      }
+
+      // ── Tab switcher ─────────────────────────────────────────────
+      // FIX: Pass tab name directly — no global 'event' dependency
+      function switchTab(tab) {
+        // Remove active from all tabs and panels
+        document
+          .querySelectorAll(".tab")
+          .forEach((t) => t.classList.remove("active"));
+        document
+          .querySelectorAll(".form-panel")
+          .forEach((p) => p.classList.remove("active"));
+
+        // Activate selected tab and panel
+        document.getElementById("tab-" + tab).classList.add("active");
+        document.getElementById("panel-" + tab).classList.add("active");
+
+        // Clear messages when switching
+        clearMsg("login-msg");
+        clearMsg("reg-msg");
+      }
+
+      // ── Role pill selector ───────────────────────────────────────
+      // FIX: Clicking a role pill updates the hidden input #r-role
+      function selectRole(el) {
+        // Remove 'selected' from all pills
+        document
+          .querySelectorAll(".role-pill")
+          .forEach((p) => p.classList.remove("selected"));
+        // Add 'selected' to clicked pill
+        el.classList.add("selected");
+        // Save role_id into hidden input
+        document.getElementById("r-role").value = el.dataset.roleId;
+      }
+
+      // ── Message helpers ──────────────────────────────────────────
+      function showMsg(id, text, type) {
+        const el = document.getElementById(id);
+        el.textContent = text;
+        // Remove old type classes, add new one
+        el.className = "msg show " + type;
+      }
+
+      function clearMsg(id) {
+        const el = document.getElementById(id);
+        if (el) el.className = "msg";
+      }
+
+      // ── Password eye toggle ──────────────────────────────────────
+      function togglePw(inputId, btn) {
+        const inp = document.getElementById(inputId);
+        inp.type = inp.type === "password" ? "text" : "password";
+        btn.textContent = inp.type === "password" ? "👁" : "🙈";
+      }
+
+      // ── LOGIN ────────────────────────────────────────────────────
+      async function handleLogin() {
+        const username = document.getElementById("l-user").value.trim();
+        const password = document.getElementById("l-pass").value;
+        const btn = document.getElementById("login-btn");
+
+        // Basic client-side validation
+        if (!username || !password) {
+          showMsg(
+            "login-msg",
+            "❌ Please enter username and password.",
+            "error",
+          );
+          return;
+        }
+
+        btn.disabled = true;
+        btn.textContent = "Signing in...";
+        clearMsg("login-msg");
+
+        try {
+          const res = await fetch(API + "/auth/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ username, password }),
+          });
+          const data = await res.json();
+
+          if (data.success) {
+            // Save auth tokens and user info to localStorage
+            // localStorage = browser memory जसमा data save हुन्छ (session जस्तै)
+            localStorage.setItem("ems_token", data.data.accessToken);
+            localStorage.setItem("ems_refresh", data.data.refreshToken);
+            localStorage.setItem("ems_user", JSON.stringify(data.data.user));
+
+            showMsg("login-msg", "✅ " + data.message, "success");
+            // Small delay so user can see success message, then redirect
+            setTimeout(() => (window.location.href = "dashboard.html"), 700);
+          } else {
+            showMsg("login-msg", "❌ " + data.message, "error");
+          }
+        } catch (err) {
+          showMsg(
+            "login-msg",
+            "❌ Cannot connect to server. Make sure the backend is running on port 3000.",
+            "error",
+          );
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Sign In →";
+        }
+      }
+
+      // ── REGISTER ─────────────────────────────────────────────────
+      async function handleRegister() {
+        const username = document.getElementById("r-user").value.trim();
+        const email = document.getElementById("r-email").value.trim();
+        const password = document.getElementById("r-pass").value;
+        const role_id = Number(document.getElementById("r-role").value); // FIX: read selected role
+        const emp_code = document.getElementById("r-empcode").value.trim();
+        const btn = document.getElementById("reg-btn");
+
+        // ── Validation ──
+        if (!username) {
+          showMsg("reg-msg", "❌ Username is required.", "error");
+          return;
+        }
+        if (!email) {
+          showMsg("reg-msg", "❌ Email is required.", "error");
+          return;
+        }
+        if (!password) {
+          showMsg("reg-msg", "❌ Password is required.", "error");
+          return;
+        }
+        if (password.length < 8) {
+          showMsg(
+            "reg-msg",
+            "❌ Password must be at least 8 characters (कम्तिमा ८ अक्षर).",
+            "error",
+          );
+          return;
+        }
+
+        btn.disabled = true;
+        btn.textContent = "Creating account...";
+        clearMsg("reg-msg");
+
+        // Build request body
+        // role_id = user selected role from the pills above
+        const body = { username, email, password, role_id };
+        if (emp_code) body.emp_code = emp_code; // optional — backend uses this to link employee
+
+        try {
+          const res = await fetch(API + "/auth/register", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(body),
+          });
+          const data = await res.json();
+
+          if (data.success) {
+            showMsg("reg-msg", "✅ " + data.message, "success");
+            document
+              .getElementById("panel-register")
+              .querySelectorAll("input")
+              .forEach((i) => {
+                if (i.type !== "hidden") i.value = "";
+              });
+            // Reset role selection to Employee default
+            document
+              .querySelectorAll(".role-pill")
+              .forEach((p) => p.classList.remove("selected"));
+            document
+              .querySelector('[data-role-id="4"]')
+              .classList.add("selected");
+            document.getElementById("r-role").value = "4";
+            // Go to login tab after 1.5 seconds
+            setTimeout(() => switchTab("login"), 1500);
+          } else {
+            showMsg("reg-msg", "❌ " + data.message, "error");
+          }
+        } catch (err) {
+          showMsg("reg-msg", "❌ Cannot connect to server.", "error");
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Create Account →";
+        }
+      }
+
+      // ── Allow pressing Enter to submit ──────────────────────────
+      document.addEventListener("keydown", function (e) {
+        if (e.key !== "Enter") return;
+        const loginActive = document
+          .getElementById("panel-login")
+          .classList.contains("active");
+        if (loginActive) handleLogin();
+        else handleRegister();
+      });
+    </script>
+  </body>
+</html>
